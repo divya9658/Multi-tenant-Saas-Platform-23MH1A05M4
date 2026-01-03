@@ -1,3 +1,4 @@
+
 # Multi-Tenant SaaS Application
 
 A production-ready, multi-tenant SaaS application where multiple organizations (tenants) can independently register, manage their teams, create projects, and track tasks.
@@ -72,3 +73,4 @@ Detailed documentation can be found in [docs/API.md](docs/API.md).
 - `database/` - Migrations and Seed data
 - `docs/` - Project documentation
 - `docker-compose.yml` - Docker orchestration config
+
