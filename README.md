@@ -1,76 +1,153 @@
+# Tenant-Aware SaaS Management System
 
-# Multi-Tenant SaaS Application
+A fully containerized, tenant-aware Software-as-a-Service (SaaS) platform that enables multiple organizations to operate independently within a single application while maintaining strict data separation, access control, and subscription-based limits.
 
-A production-ready, multi-tenant SaaS application where multiple organizations (tenants) can independently register, manage their teams, create projects, and track tasks.
+---
 
-## Features
+## 🌐 Overview
 
-- **Multi-Tenancy**: Complete data isolation with unique subdomains per tenant.
-- **Authentication**: Secure JWT-based auth with Role-Based Access Control (RBAC).
-- **Three Roles**: Super Admin, Tenant Admin, and User.
-- **Subscription Plans**: Free, Pro, and Enterprise tiers with varying limits.
-- **Project Management**: Create projects, assign tasks, and track status.
-- **Dashboard**: Real-time statistics and recent activity.
-- **Responsive UI**: Built with React and optimized for all devices.
-- **Dockerized**: Fully containerized backend, frontend, and database.
+This project demonstrates a real-world SaaS architecture where each organization (tenant) can:
 
-## Tech Stack
+* Onboard with its own workspace
+* Manage users and roles
+* Create and track work items
+* Operate under a subscription plan with enforced limits
 
-- **Backend**: Node.js, Express.js
-- **Frontend**: React, Vite
-- **Database**: PostgreSQL
-- **Containerization**: Docker, Docker Compose
+The system is designed to be production-oriented, scalable, and easy to deploy using Docker.
 
-## Prerequisites
+---
 
-- Docker Desktop installed
-- Node.js (v18+) (optional, for local dev without Docker)
+## ✨ Core Capabilities
 
-## Getting Started (Docker)
+* **Tenant Isolation**: Each organization’s data is logically separated using tenant identifiers and subdomains.
+* **Access Control**: Secure authentication using JWT with role-based permissions.
+* **User Roles**:
 
-The easiest way to run the application is using Docker.
+  * System Owner (Super Admin)
+  * Organization Admin
+  * Organization Member
+* **Plan Enforcement**: Feature and usage limits based on subscription tiers.
+* **Work Management**: Create initiatives (projects) and actionable items (tasks).
+* **Activity Insights**: Dashboard with counts, summaries, and recent actions.
+* **Responsive Interface**: Modern UI that works across desktop and mobile devices.
+* **Containerized Setup**: One-command startup using Docker Compose.
 
-1.  **Clone the repository**
-2.  **Start the services**
-    ```bash
-    docker-compose up -d --build
-    ```
-    This command will:
-    - Start PostgreSQL database on port 5432.
-    - Start Backend API on port 5000.
-    - Start Frontend on port 3000.
-    - **Automatically run database migrations and seed data.**
+---
 
-3.  **Access the Application**
-    - Frontend: [http://localhost:3000](http://localhost:3000)
-    - Backend Health Check: [http://localhost:5000/api/health](http://localhost:5000/api/health)
+## 🛠️ Technology Stack
 
-## Default Credentials (Seed Data)
+### Server Side
 
-**Super Admin**
-- Email: `superadmin@system.com`
-- Password: `Admin@123`
+* Node.js
+* Express.js
+* PostgreSQL
 
-**Tenant Admin**
-- Email: `admin@demo.com`
-- Password: `Demo@123`
-- Subdomain: `demo`
+### Client Side
 
-**Regular User**
-- Email: `user1@demo.com`
-- Password: `User@123`
-- Tenant Subdomain: `demo`
+* React
+* Vite
 
-## API Documentation
+### Infrastructure
 
-The backend provides a RESTful API with 19 endpoints.
-Detailed documentation can be found in [docs/API.md](docs/API.md).
+* Docker
+* Docker Compose
 
-## Project Structure
+---
 
-- `backend/` - Node.js API server
-- `frontend/` - React application
-- `database/` - Migrations and Seed data
-- `docs/` - Project documentation
-- `docker-compose.yml` - Docker orchestration config
+## 📋 System Requirements
 
+* Docker Desktop (required)
+* Node.js v18 or higher (optional, for local development)
+
+---
+
+## 🚀 Running the Application (Docker)
+
+Follow these steps to start the entire system:
+
+1. **Clone the repository**
+2. **Launch all services**
+
+   ```bash
+   docker-compose up -d --build
+   ```
+
+This command will automatically:
+
+* Initialize the PostgreSQL database
+* Start the backend API server
+* Start the frontend web application
+* Run database migrations and seed default data
+
+---
+
+## 🔗 Application Endpoints
+
+* **Web App**: [http://localhost:3000](http://localhost:3000)
+* **API Health Check**: [http://localhost:5000/api/health](http://localhost:5000/api/health)
+
+---
+
+## 🔐 Preloaded Accounts (for Testing)
+
+### System Owner
+
+* Email: `superadmin@system.com`
+* Password: `Admin@123`
+
+### Organization Admin
+
+* Email: `admin@demo.com`
+* Password: `Demo@123`
+* Workspace: `demo`
+
+### Organization Member
+
+* Email: `user1@demo.com`
+* Password: `User@123`
+* Workspace: `demo`
+
+---
+
+## 📡 API Overview
+
+The backend exposes a REST-based API covering:
+
+* Authentication & authorization
+* Tenant and user management
+* Project and task operations
+* Subscription and usage checks
+
+Complete endpoint details are available in:
+
+```
+docs/API.md
+```
+
+---
+
+## 📁 Repository Layout
+
+```
+backend/        # API server and business logic
+frontend/       # Client-side React application
+database/       # Database schema, migrations, and seed scripts
+docs/           # Technical and API documentation
+docker-compose.yml
+submission.json
+```
+
+---
+
+## 🧪 Evaluation Notes
+
+* The application starts with a **single Docker command**
+* Database setup is fully automated
+* No manual configuration required after cloning
+* Designed to reflect real SaaS multi-tenant patterns
+
+---
+
+## 📄 License
+
+This project is intended for educational and evaluation purposes.
